@@ -4,7 +4,7 @@
 03 Must add the item to the cart when the button 'add to cart' is clicked from the item screen.
 04 Must change the button label from 'add to cart' to 'remove' when a product is added to the cart from the item screen
 05 Must update the cart icon to display the number of items in the cart (adding)
-06 Must update the cart icon to display the number of items in the cart (removing)
+06 Must update the cart icon to display th number of items in the cart (removing)
 07 Must update the cart icon to disappear when the number of items in the cart is 0
 08 Must change the button label from 'remove' to 'add to cart' when a product is removed from the cart in the inventory screen
 09 Must change the button label from 'remove' to 'add to cart' when a product is removed from the cart in the item screen
@@ -79,5 +79,40 @@ describe('Cart', () => {
 
         // Assert
         cy.get('[data-test="remove"]').should('have.text', 'Remove');
+    })
+
+    it('TC05 - Must update the cart icon to display the number of items in the cart (adding)', () => {
+        cy.get('[data-test="inventory-item"]').first().within(() => {
+            cy.get('button').click();
+        })
+        cy.get('[data-test="shopping-cart-badge"]').should('have.text', '1');
+
+        cy.get('[data-test="inventory-item"]').eq(1).within(() => {
+            cy.get('button').click();
+        })
+        cy.get('[data-test="shopping-cart-badge"]').should('have.text', '2');
+    })
+
+    it('TC06 - Must update the cart icon to display the number of items in the cart (removing)', () => {
+        // Arrange
+        cy.get('[data-test="inventory-item"]').first().within(() => {
+            cy.get('button').click();
+        })
+        cy.get('[data-test="inventory-item"]').eq(1).within(() => {
+            cy.get('button').click();
+        })
+        cy.get('[data-test="shopping-cart-badge"]').should('have.text', '2');
+
+        // Act
+        cy.get('[data-test="inventory-item"]').first().within(() => {
+            cy.get('button').click();
+        })
+
+        // Assert
+        cy.get('[data-test="shopping-cart-badge"]').should('have.text', '1');
+    })
+
+    it('TC07 - Must update the cart icon to disappear when the number of items in the cart is 0', () => {
+        
     })
 })

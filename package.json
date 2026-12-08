@@ -19,6 +19,8 @@
   },
   "homepage": "https://github.com/rafaellorenzoqa/cypress-demosauce-tests#readme",
   "devDependencies": {
+    "@badeball/cypress-cucumber-preprocessor": "^28.0.1",
+    "@bahmutov/cypress-esbuild-preprocessor": "^2.2.8",
     "cypress": "^16.1.1"
   }
 }
