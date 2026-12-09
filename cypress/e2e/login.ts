@@ -4,11 +4,11 @@ Given("I am on the login page", () => {
     cy.visit("/");
 })
 
-When("I log in with the username {string} and the password {string}", (username, password) => {
+When("I log in with the username {string} and the password {string}", (username: string, password: string) => {
     cy.login(username,password);
 })
 
-Then("I should see the error message {string}", (message) => {
+Then("I should see the error message {string}", (message: string) => {
     cy.get('[data-test="error"]').should('be.visible')
       .and('have.text',message);
 })
@@ -33,6 +33,6 @@ Then("I should be taken back to the login screen", () => {
     cy.get('.login_logo').should('have.text', "Swag Labs");
 })
 
-When("I try to access the path {string} without validation", (path) => {
+When("I try to access the path {string} without validation", (path: string) => {
     cy.visit(`${path}`, {failOnStatusCode: false});
 })
