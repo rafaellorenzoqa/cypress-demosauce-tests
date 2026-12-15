@@ -1,4 +1,5 @@
 import { Given, When, Then } from "@badeball/cypress-cucumber-preprocessor";
+import { loginPage } from "../support/pages/LoginPage";
 
 Given("I am on the login page", () => {
     cy.visit("/");
@@ -20,7 +21,8 @@ Then("I should be taken to the Products page", () => {
 
 Given("I am on the Products page", () => {
     cy.visit("/");
-    cy.login("standard_user", "secret_sauce")
+    loginPage.login("standard_user", "secret_sauce");
+    //cy.login("standard_user", "secret_sauce")
 })
 
 When("I log out", () => {

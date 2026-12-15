@@ -23,6 +23,8 @@ Feature: Login
             | standard_user   | wrong_password | Epic sadface: Username and password do not match any user in this service |
             | standard_user   |                | Epic sadface: Password is required                                        |
             |                 | secret_sauce   | Epic sadface: Username is required                                        |
+            |                 |                | Epic sadface: Username is required                                        |
+            | wrong_user      | secret_sauce   | Epic sadface: Username and password do not match any user in this service |
 
     
     Scenario: Logout succesfully
