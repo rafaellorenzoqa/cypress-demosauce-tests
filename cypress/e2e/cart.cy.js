@@ -113,6 +113,10 @@ describe('Cart', () => {
     })
 
     it('TC07 - Must update the cart icon to disappear when the number of items in the cart is 0', () => {
+        // Arrange
         
+        // Act
+
+        // Assert
     })
 })
